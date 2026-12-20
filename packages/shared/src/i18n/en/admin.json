@@ -1,0 +1,20 @@
+{
+  "title": "Super Admin",
+  "loginTitle": "Staff login",
+  "email": "Email",
+  "password": "Password",
+  "login": "Log in",
+  "enrollTitle": "Turn on two-step security",
+  "enrollHelp": "Scan this QR code with Google Authenticator or a similar app, then enter the 6-digit code.",
+  "secretLabel": "Or type this key",
+  "codeLabel": "6-digit code",
+  "verifyTitle": "Security code",
+  "verifyHelp": "Enter the 6-digit code from your authenticator app, or a backup code.",
+  "confirm": "Confirm",
+  "backupTitle": "Backup codes",
+  "backupHelp": "Write these codes down and keep them safe. If you lose your phone, each code works once.",
+  "backupDone": "I have saved these codes",
+  "welcome": "Welcome, {{name}}",
+  "phaseNote": "Applications and mandals arrive in Phase 2.",
+  "roles": { "SUPER_ADMIN": "Super Admin", "SUPPORT": "Support" }
+}

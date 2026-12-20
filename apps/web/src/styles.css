@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+/*
+  Noto Sans Devanagari, self-hosted (no Google Fonts request).
+  Only the Devanagari subset is declared, so pages with no Devanagari text never download it.
+  The rupee sign (U+20B9) is left to the system font for the same reason.
+*/
+@font-face {
+  font-family: 'Noto Sans Devanagari Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../node_modules/@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A8E0-A8FF;
+}
+
+@theme {
+  --font-sans: 'Noto Sans Devanagari Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-500: #ea580c;
+  --color-brand-600: #c2410c;
+  --color-brand-700: #9a3412;
+}
+
+/* Larger base text: many users are elderly and use small, inexpensive phones. */
+html {
+  font-size: 18px;
+}
+
+body {
+  @apply bg-brand-50 text-stone-900 antialiased;
+}
+
+/* Big, simple buttons that are easy to hit on small screens. */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl px-6 text-lg font-semibold transition focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .btn-secondary {
+    @apply bg-white text-brand-700 ring-2 ring-brand-100 hover:bg-brand-100;
+  }
+  .field {
+    @apply min-h-14 w-full rounded-2xl border-2 border-stone-300 bg-white px-4 text-xl tracking-wide focus:border-brand-500 focus:outline-none;
+  }
+  .card {
+    @apply rounded-3xl bg-white p-5 shadow-sm ring-1 ring-stone-200;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "greeting": "Namaskar, {{name}}",
+  "greetingNoName": "Namaskar",
+  "myMandals": "My mandals",
+  "noMandals": "You are not a member of any mandal yet.",
+  "role": "Role",
+  "status": "Status",
+  "openMandal": "Open",
+  "backToMandals": "All mandals",
+  "dashboardSoon": "The live dashboard arrives in Phase 5.",
+  "readOnly": "This mandal is read-only right now. You can view and export, but not make changes.",
+  "profile": { "title": "Your name", "save": "Save name" }
+}

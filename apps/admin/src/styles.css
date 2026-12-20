@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+/* Same self-hosted Devanagari font as the web app (Devanagari subset only). */
+@font-face {
+  font-family: 'Noto Sans Devanagari Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../node_modules/@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A8E0-A8FF;
+}
+
+@theme {
+  --font-sans: 'Noto Sans Devanagari Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --color-brand-50: #f5f5f4;
+  --color-brand-100: #e7e5e4;
+  --color-brand-500: #ea580c;
+  --color-brand-600: #c2410c;
+  --color-brand-700: #1c1917;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  @apply bg-brand-50 text-stone-900 antialiased;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-semibold transition focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-stone-900 text-white hover:bg-stone-700;
+  }
+  .btn-ghost {
+    @apply text-stone-700 hover:bg-stone-200;
+  }
+  .field {
+    @apply min-h-12 w-full rounded-xl border-2 border-stone-300 bg-white px-3 text-base focus:border-brand-500 focus:outline-none;
+  }
+  .card {
+    @apply rounded-2xl bg-white p-6 shadow-sm ring-1 ring-stone-200;
+  }
+}

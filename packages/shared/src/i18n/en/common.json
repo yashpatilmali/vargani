@@ -1,0 +1,33 @@
+{
+  "appName": "Vargani",
+  "language": { "label": "Language", "mr": "मराठी", "hi": "हिंदी", "en": "English" },
+  "actions": {
+    "continue": "Continue",
+    "back": "Back",
+    "logout": "Log out",
+    "retry": "Try again",
+    "save": "Save",
+    "open": "Open",
+    "close": "Close"
+  },
+  "status": {
+    "loading": "Loading…",
+    "error": "Something went wrong. Please try again.",
+    "offline": "You are offline."
+  },
+  "roles": {
+    "OWNER": "Owner (Adhyaksha)",
+    "TREASURER": "Treasurer (Khajindar)",
+    "COLLECTOR": "Collector (Karyakarta)",
+    "VIEWER": "Viewer (Member)"
+  },
+  "mandalTypes": { "GANPATI": "Ganpati", "DEVI": "Devi", "BOTH": "Ganpati and Devi", "OTHER": "Other" },
+  "mandalStatus": {
+    "PENDING": "Pending approval",
+    "INFO_REQUESTED": "More information needed",
+    "REJECTED": "Rejected",
+    "ACTIVE": "Active",
+    "SUSPENDED": "Suspended",
+    "EXPIRED": "Plan expired"
+  }
+}

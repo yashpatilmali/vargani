@@ -1,0 +1,33 @@
+{
+  "appName": "वर्गणी",
+  "language": { "label": "भाषा", "mr": "मराठी", "hi": "हिंदी", "en": "English" },
+  "actions": {
+    "continue": "पुढे",
+    "back": "मागे",
+    "logout": "बाहेर पडा",
+    "retry": "पुन्हा प्रयत्न करा",
+    "save": "जतन करा",
+    "open": "उघडा",
+    "close": "बंद करा"
+  },
+  "status": {
+    "loading": "लोड होत आहे…",
+    "error": "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.",
+    "offline": "तुम्ही ऑफलाइन आहात."
+  },
+  "roles": {
+    "OWNER": "अध्यक्ष",
+    "TREASURER": "खजिनदार",
+    "COLLECTOR": "कार्यकर्ता",
+    "VIEWER": "सदस्य"
+  },
+  "mandalTypes": { "GANPATI": "गणपती", "DEVI": "देवी", "BOTH": "गणपती व देवी", "OTHER": "इतर" },
+  "mandalStatus": {
+    "PENDING": "मंजुरी प्रलंबित",
+    "INFO_REQUESTED": "अधिक माहिती हवी",
+    "REJECTED": "नाकारले",
+    "ACTIVE": "सक्रिय",
+    "SUSPENDED": "निलंबित",
+    "EXPIRED": "प्लॅनची मुदत संपली"
+  }
+}

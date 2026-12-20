@@ -1,0 +1,20 @@
+{
+  "home": {
+    "title": "Vargani for Ganpati and Devi mandals",
+    "subtitle": "Collect vargani by UPI or cash and give every donor a digital pavti.",
+    "memberLogin": "Mandal member login",
+    "fontCheck": "Devanagari font check"
+  },
+  "mandal": {
+    "collectionSoon": "Online vargani for this mandal opens soon.",
+    "notFound": "We could not find this mandal.",
+    "closed": "Collection is closed."
+  },
+  "receipt": { "soon": "Receipt pages arrive in the next phase." },
+  "fonts": {
+    "title": "Devanagari font check",
+    "conjuncts": "Conjuncts",
+    "amounts": "Amounts in words",
+    "sample": "Sample sentence"
+  }
+}

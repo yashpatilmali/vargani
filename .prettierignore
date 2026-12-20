@@ -1,0 +1,9 @@
+node_modules
+dist
+dev-dist
+.turbo
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+docs/SPEC.md

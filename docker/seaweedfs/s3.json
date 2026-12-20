@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "vargani",
+      "credentials": [{ "accessKey": "vargani", "secretKey": "vargani-dev-secret" }],
+      "actions": ["Admin", "Read", "List", "Tagging", "Write"]
+    }
+  ]
+}

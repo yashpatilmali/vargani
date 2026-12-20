@@ -1,0 +1,106 @@
+# Local development services.
+#
+#   docker compose up -d                        MongoDB (replica set), Redis, SeaweedFS (S3), Mailpit
+#   docker compose --profile apps up --build    the above plus api, worker, web and admin in containers
+#
+# On Windows, run the apps with `pnpm dev` instead of the "apps" profile: hot reload through Docker
+# bind mounts on a Windows drive is slow. All ports are bound to 127.0.0.1 only.
+name: vargani
+
+services:
+  mongo:
+    image: mongo:8.2
+    command: ['--replSet', 'rs0', '--bind_ip_all', '--port', '27017']
+    ports: ['127.0.0.1:27018:27017'] # 27018 on your PC, so an installed MongoDB on 27017 does not clash
+    volumes: ['mongo-data:/data/db']
+    healthcheck:
+      # First start: create the single-node replica set. Afterwards: report its status.
+      test:
+        [
+          'CMD',
+          'mongosh',
+          '--quiet',
+          '--eval',
+          "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'localhost:27017' }] }).ok }",
+        ]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 10s
+
+  redis:
+    image: redis:8-alpine
+    # BullMQ requires noeviction: queued jobs must never be dropped to free memory.
+    command: ['redis-server', '--appendonly', 'yes', '--maxmemory-policy', 'noeviction']
+    ports: ['127.0.0.1:6379:6379']
+    volumes: ['redis-data:/data']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  s3:
+    # SeaweedFS replaces MinIO, whose community edition stopped publishing images in 2025.
+    image: chrislusf/seaweedfs:4.55
+    command: ['server', '-dir=/data', '-s3', '-s3.port=8333', '-s3.config=/etc/seaweedfs/s3.json']
+    ports: ['127.0.0.1:8333:8333']
+    volumes:
+      - 's3-data:/data'
+      - './docker/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro'
+
+  mailpit:
+    # Catches every email sent in development. Inbox: http://localhost:8025
+    image: axllent/mailpit:latest
+    ports: ['127.0.0.1:1025:1025', '127.0.0.1:8025:8025']
+
+  # ---------------------------------------------------------------------------
+  # Apps in containers (profile "apps"): production builds, no hot reload.
+  # ---------------------------------------------------------------------------
+  api:
+    profiles: [apps]
+    build: { context: ., target: api }
+    env_file:
+      - path: .env
+        required: false
+    environment: &app-env
+      NODE_ENV: development # the containers still use development secrets
+      MONGODB_URI: mongodb://mongo:27017/vargani?directConnection=true
+      REDIS_URL: redis://redis:6379
+      S3_ENDPOINT: http://s3:8333
+      SMTP_URL: smtp://mailpit:1025
+      TRUST_PROXY: '1'
+      WORKERS_IN_PROCESS: 'false'
+    ports: ['127.0.0.1:4000:4000']
+    depends_on:
+      mongo: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    profiles: [apps]
+    build: { context: ., target: api }
+    command: ['node', 'apps/api/dist/worker.js']
+    env_file:
+      - path: .env
+        required: false
+    environment: *app-env
+    depends_on:
+      mongo: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  web:
+    profiles: [apps]
+    build: { context: ., target: web }
+    ports: ['127.0.0.1:5173:80']
+    depends_on: [api]
+
+  admin:
+    profiles: [apps]
+    build: { context: ., target: admin }
+    ports: ['127.0.0.1:5174:80']
+    depends_on: [api]
+
+volumes:
+  mongo-data:
+  redis-data:
+  s3-data:
